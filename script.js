@@ -397,7 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const typingParagraphs = [
     "Today is your special day, my love! 🎂",
     "To the most amazing person in the world, the girl who stole my heart... Happy Birthday, Abhi! 💖",
-    "Every day with you is a gift, but today is extra special because it's the day you came into this world to spread warmth, laughter, and endless love. I am so incredibly lucky to have you. ✨"
+    "I am so incredibly lucky to have you. ✨"
   ];
   let typingTimeoutId = null;
 
