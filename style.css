@@ -1,0 +1,809 @@
+/* ==========================================================================
+   Surprise Birthday Website Design System (style.css)
+   ========================================================================== */
+
+/* --- Custom Variables & Tokens --- */
+:root {
+  --bg-gradient-start: #0a030a;
+  --bg-gradient-mid: #24051a;
+  --bg-gradient-end: #0f020f;
+  
+  --color-pink-primary: #ff2e93;
+  --color-pink-hover: #ff54a8;
+  --color-pink-glow: rgba(255, 46, 147, 0.4);
+  
+  --color-gold-primary: #ffd700;
+  --color-gold-hover: #ffea70;
+  --color-gold-glow: rgba(255, 215, 0, 0.4);
+  
+  --color-purple-accent: #9d4edd;
+  --color-purple-glow: rgba(157, 78, 221, 0.3);
+  
+  --text-light: #f8f9fa;
+  --text-muted: #e9ecef;
+  --text-dark: #12010c;
+  
+  --glass-bg: rgba(26, 6, 21, 0.65);
+  --glass-border: rgba(255, 46, 147, 0.2);
+  --glass-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.6);
+  --glass-inset: inset 0 0 12px rgba(255, 255, 255, 0.05);
+
+  --font-romantic: 'Dancing Script', cursive;
+  --font-playful: 'Pacifico', cursive;
+  --font-sans: 'Poppins', sans-serif;
+}
+
+/* --- Global Reset & Scrollbar --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--bg-gradient-start);
+  color: var(--text-light);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar for inner scrolls */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-gradient-start);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-pink-primary);
+  border-radius: 10px;
+}
+
+/* --- Canvas Overlays & Backgrounds --- */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, var(--bg-gradient-mid) 0%, var(--bg-gradient-start) 100%);
+}
+
+#cursor-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999; /* Always on top */
+  pointer-events: none; /* Let clicks pass through */
+}
+
+#fireworks-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1; /* In front of bg canvas but behind text cards */
+  pointer-events: none;
+}
+
+/* --- Floating Love Quotes Container --- */
+#quotes-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-quote-element {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.18);
+  font-family: var(--font-romantic);
+  font-size: 1.5rem;
+  white-space: nowrap;
+  animation: driftUp 18s linear infinite;
+  pointer-events: none;
+  text-shadow: 0 0 10px rgba(255, 46, 147, 0.1);
+}
+
+@keyframes driftUp {
+  0% {
+    transform: translateY(105vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) translateX(50px) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+/* --- Music Controller UI --- */
+.music-controller {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+.music-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-light);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: var(--glass-shadow), 0 0 10px rgba(255, 46, 147, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.music-btn:hover {
+  transform: scale(1.1);
+  border-color: var(--color-pink-primary);
+  box-shadow: 0 0 15px var(--color-pink-primary);
+  color: var(--color-pink-primary);
+}
+
+.music-btn:active {
+  transform: scale(0.95);
+}
+
+.music-icon {
+  transition: transform 0.3s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- Main Story Screen Navigation --- */
+#story-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9) translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  z-index: 5;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: scale(1) translateY(0);
+  z-index: 10;
+}
+
+/* Screen Slide Transitions */
+.screen.exit-left {
+  opacity: 0;
+  transform: scale(0.9) translateX(-100px);
+  pointer-events: none;
+}
+
+/* --- Glassmorphic Card Styles --- */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 40px 30px;
+  width: 100%;
+  max-width: 550px;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  text-align: center;
+  z-index: 10;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.5s ease;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 46, 147, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* --- General Typography --- */
+h1, h2, h3 {
+  font-weight: 600;
+}
+
+.romantic-title {
+  font-family: var(--font-romantic);
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+  color: var(--text-light);
+}
+
+.romantic-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 30px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+.section-title {
+  font-family: var(--font-romantic);
+  font-size: 2.8rem;
+  margin-bottom: 24px;
+  color: var(--text-light);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.text-shadow {
+  text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+
+/* Glow Text Keyframes */
+.glow-text {
+  text-shadow: 0 0 10px rgba(255, 46, 147, 0.4), 0 0 20px rgba(255, 46, 147, 0.2);
+  animation: glowPulse 3s ease-in-out infinite alternate;
+}
+
+.glow-text-gold {
+  color: var(--color-gold-primary);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 0 0 25px rgba(255, 215, 0, 0.3);
+  animation: goldGlowPulse 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  from {
+    text-shadow: 0 0 8px rgba(255, 46, 147, 0.3), 0 0 15px rgba(255, 46, 147, 0.1);
+  }
+  to {
+    text-shadow: 0 0 18px rgba(255, 46, 147, 0.6), 0 0 35px rgba(255, 46, 147, 0.3);
+  }
+}
+
+@keyframes goldGlowPulse {
+  from {
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.4), 0 0 15px rgba(255, 215, 0, 0.2);
+  }
+  to {
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.4);
+  }
+}
+
+/* --- Button Styling & Animations --- */
+.btn {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 14px 32px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  outline: none;
+  z-index: 2;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.5px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-pink-primary), #d90429);
+  color: var(--text-light);
+  box-shadow: 0 4px 20px var(--color-pink-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 25px rgba(255, 46, 147, 0.6);
+  background: linear-gradient(135deg, var(--color-pink-hover), #f72585);
+}
+
+.btn-primary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-secondary {
+  background: var(--glass-bg);
+  color: var(--text-light);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 46, 147, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 46, 147, 0.2);
+}
+
+.btn-secondary:active {
+  transform: translateY(1px);
+}
+
+/* Micro-animations for buttons */
+.heartbeat {
+  animation: pulseButton 2s infinite;
+}
+
+@keyframes pulseButton {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 46, 147, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(255, 46, 147, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 46, 147, 0);
+  }
+}
+
+/* --- 1️⃣ Welcome Card Delay Animations --- */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUpAnimation 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.fade-in-up-delay {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUpAnimation 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s forwards;
+}
+
+@keyframes fadeInUpAnimation {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- 2️⃣ Birthday Countdown & Typewriter --- */
+.typewriter-box {
+  min-height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 0 10px;
+}
+
+#typewriter-text {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+/* Floating balloon styling created dynamically in JS */
+.balloon-element {
+  position: absolute;
+  width: 45px;
+  height: 55px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  z-index: 2;
+  bottom: -70px;
+  opacity: 0.85;
+  animation: floatBalloon 10s ease-in infinite;
+  box-shadow: inset -5px -5px 15px rgba(0,0,0,0.15), 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.balloon-element::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 20px;
+  width: 0;
+  height: 0;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  border-top: 6px solid inherit;
+}
+
+.balloon-string {
+  position: absolute;
+  width: 1px;
+  height: 70px;
+  background-color: rgba(255,255,255,0.4);
+  bottom: -76px;
+  left: 22px;
+}
+
+@keyframes floatBalloon {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-60vh) translateX(30px) rotate(10deg);
+  }
+  100% {
+    transform: translateY(-120vh) translateX(-20px) rotate(-10deg);
+    opacity: 0;
+  }
+}
+
+/* --- 3️⃣ Polaroid Gallery Section --- */
+#screen-gallery .section-title {
+  margin-bottom: 40px;
+}
+
+.gallery-wrapper {
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+  margin: auto;
+}
+
+.polaroid-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+  width: 100%;
+  perspective: 1000px;
+}
+
+.polaroid-card {
+  background: #ffffff;
+  padding: 14px 14px 22px 14px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.polaroid-img-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #1a1a1a;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.polaroid-img-frame .real-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.polaroid-img-frame .sketch-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+  transition: opacity 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  opacity: 1;
+}
+
+/* Apply convolve sketch filter to normal overlays (exclude anime illustrations) */
+.polaroid-img-frame .sketch-photo:not(.anime-style) {
+  filter: url(#sketch-filter);
+}
+
+/* Hover effect on sketch if not yet auto-revealed */
+.polaroid-card:not(.revealed):hover .sketch-photo,
+.final-polaroid:not(.revealed):hover .sketch-photo {
+  opacity: 0;
+}
+
+/* Auto-revealed: normal state is real photo (sketch is hidden) */
+.polaroid-card.revealed .sketch-photo,
+.final-polaroid.revealed .sketch-photo {
+  opacity: 0;
+}
+
+/* Auto-revealed: hover fades back to sketch for interactive magic */
+.polaroid-card.revealed:hover .sketch-photo,
+.final-polaroid.revealed:hover .sketch-photo {
+  opacity: 1;
+}
+
+.polaroid-card:hover .real-photo,
+.final-polaroid:hover .real-photo {
+  transform: scale(1.1);
+}
+
+.polaroid-caption {
+  font-family: var(--font-romantic);
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  text-align: center;
+  font-weight: 700;
+  word-break: break-word;
+  line-height: 1.3;
+}
+
+/* Default unique rotations for organic scrapbook feel */
+.card-rotate-left { transform: rotate(-4deg) translateY(5px); }
+.card-rotate-right { transform: rotate(5deg) translateY(-5px); }
+.card-rotate-left-2 { transform: rotate(-3deg) translateY(-2px); }
+.card-rotate-right-2 { transform: rotate(3deg) translateY(6px); }
+
+/* Interactive Hover effects */
+.polaroid-card:hover {
+  transform: scale(1.08) translateY(-15px) rotate(0deg) !important;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.5), 0 10px 15px rgba(255, 46, 147, 0.15);
+  z-index: 50;
+}
+
+.polaroid-card:hover .polaroid-img-frame img {
+  transform: scale(1.1);
+}
+
+/* --- 4️⃣ Romantic Message Section --- */
+.romantic-message-card {
+  max-width: 600px;
+  padding: 50px 40px;
+}
+
+.heartbeat-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.heart-pulse-svg {
+  filter: drop-shadow(0 0 10px var(--color-pink-glow));
+  animation: pulseHeart 1.2s infinite ease-in-out;
+}
+
+@keyframes pulseHeart {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.15); }
+  45% { transform: scale(1.05); }
+  65% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.romantic-quote {
+  font-family: var(--font-romantic);
+  font-size: 2rem;
+  line-height: 1.5;
+  color: var(--text-light);
+  margin-bottom: 20px;
+  font-style: italic;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.romantic-signature {
+  font-family: var(--font-playful);
+  font-size: 1.2rem;
+  color: var(--color-pink-primary);
+  margin-bottom: 35px;
+  letter-spacing: 1px;
+}
+
+/* --- 5️⃣ Final Climax Section --- */
+.final-wrapper {
+  max-width: 650px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+  text-align: center;
+  margin: auto;
+}
+
+.climax-title {
+  font-family: var(--font-playful);
+  font-size: 3.2rem;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.climax-subtitle {
+  font-family: var(--font-romantic);
+  font-size: 1.8rem;
+  color: var(--text-muted);
+  margin-bottom: 35px;
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+/* Larger custom polaroid for final image */
+.final-polaroid {
+  background: #ffffff;
+  padding: 16px 16px 28px 16px;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 215, 0, 0.2);
+  width: 100%;
+  max-width: 400px;
+  transform: rotate(-1deg);
+  margin-bottom: 40px;
+  transition: all 0.4s ease;
+}
+
+.final-polaroid:hover {
+  transform: scale(1.04) rotate(1deg);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 215, 0, 0.35);
+}
+
+.final-img-frame {
+  width: 100%;
+  aspect-ratio: 4 / 5; /* Couple photo vertical frame */
+  border-radius: 6px;
+}
+
+.final-caption {
+  font-family: var(--font-romantic);
+  font-size: 1.3rem;
+  color: var(--text-dark);
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+.final-controls {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+/* --- Responsive Media Queries (Mobile & Tablet) --- */
+@media (max-width: 992px) {
+  .polaroid-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 0 10px;
+  }
+  
+  .romantic-title {
+    font-size: 3rem;
+  }
+  
+  .section-title {
+    font-size: 2.4rem;
+  }
+}
+
+@media (max-width: 576px) {
+  body {
+    overflow-y: auto; /* Allow global body scroll on ultra tiny devices if needed */
+  }
+  
+  .screen {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* scroll from top */
+    padding-top: 80px; /* clear top buttons */
+    padding-bottom: 40px;
+  }
+  
+  .glass-card {
+    padding: 30px 20px;
+    border-radius: 20px;
+  }
+  
+  .romantic-title {
+    font-size: 2.5rem;
+  }
+  
+  .romantic-subtitle {
+    font-size: 0.95rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+  
+  .polaroid-gallery {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 320px;
+    margin-bottom: 30px;
+  }
+  
+  .polaroid-card {
+    padding: 10px 10px 16px 10px;
+  }
+  
+  .polaroid-img-frame {
+    margin-bottom: 10px;
+  }
+  
+  .polaroid-caption {
+    font-size: 0.95rem;
+  }
+  
+  .romantic-quote {
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+  
+  .climax-title {
+    font-size: 2.2rem;
+  }
+  
+  .climax-subtitle {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+  }
+  
+  .final-polaroid {
+    max-width: 280px;
+    padding: 10px 10px 18px 10px;
+    margin-bottom: 30px;
+  }
+  
+  .final-caption {
+    font-size: 1rem;
+    margin-top: 8px;
+  }
+  
+  .btn {
+    padding: 12px 24px;
+    font-size: 0.9rem;
+  }
+  
+  .music-controller {
+    top: 15px;
+    right: 15px;
+  }
+  
+  .music-btn {
+    width: 44px;
+    height: 44px;
+  }
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Abhi! ❤️</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SVG Pencil Sketch Filter -->
+  <svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
+    <filter id="sketch-filter">
+      <!-- Grayscale conversion -->
+      <feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0 
+                                           0.3 0.59 0.11 0 0 
+                                           0.3 0.59 0.11 0 0 
+                                           0 0 0 1 0" result="gray" />
+      
+      <!-- Edge detection (convolve outlines) -->
+      <feConvolveMatrix order="3" kernelMatrix="-1.5 -1.5 -1.5 
+                                                -1.5  12 -1.5 
+                                                -1.5 -1.5 -1.5" preserveAlpha="true" in="gray" result="edges" />
+      
+      <!-- Invert outlines to get dark lines on white -->
+      <feComponentTransfer in="edges" result="inverted-edges">
+        <feFuncR type="linear" slope="-1" intercept="1"/>
+        <feFuncG type="linear" slope="-1" intercept="1"/>
+        <feFuncB type="linear" slope="-1" intercept="1"/>
+      </feComponentTransfer>
+      
+      <!-- Multiply details with gray shading -->
+      <feBlend mode="multiply" in="gray" in2="inverted-edges" result="sketch" />
+      
+      <!-- Add subtle noise paper texture -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.12 0" in="noise" result="soft-noise" />
+      <feComposite operator="over" in="soft-noise" in2="sketch" />
+    </filter>
+  </svg>
+
+  <!-- Background Ambient Particle Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Interactive Cursor Heart Trail Canvas -->
+  <canvas id="cursor-canvas"></canvas>
+
+  <!-- Fireworks Overlay Canvas for Climax -->
+  <canvas id="fireworks-canvas"></canvas>
+
+  <!-- Floating Love Quotes Container -->
+  <div id="quotes-container"></div>
+
+  <!-- Music Controller -->
+  <div class="music-controller" id="music-controller-ui">
+    <button class="music-btn" id="btn-music-toggle" aria-label="Toggle Music">
+      <!-- Muted Icon by default -->
+      <svg class="music-icon icon-muted" viewBox="0 0 24 24" width="24" height="24">
+        <path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM4.3 3L3 4.3l3.7 3.7H3v8h4l5 5V5.2L19.7 18c-.58.44-1.22.79-1.92 1.02l1.44 1.44c1.19-.48 2.24-1.22 3.1-2.16L21 17l-1.3 1.3-15.4-15.3zM12 4L9.91 6.09 12 8.18V4z"/>
+      </svg>
+      <!-- Playing Icon (hidden by default) -->
+      <svg class="music-icon icon-playing hidden" viewBox="0 0 24 24" width="24" height="24">
+        <path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Main Story Container -->
+  <main id="story-container">
+
+    <!-- 1️⃣ Welcome Screen -->
+    <section id="screen-welcome" class="screen active">
+      <div class="glass-card welcome-card">
+        <h1 class="romantic-title glow-text fade-in-up">Hey Beautiful ❤️</h1>
+        <p class="romantic-subtitle fade-in-up-delay">A little surprise is waiting for you...</p>
+        <button id="btn-to-countdown" class="btn btn-primary heartbeat">
+          Click for Surprise 🎁
+        </button>
+      </div>
+    </section>
+
+    <!-- 2️⃣ Birthday Countdown Section -->
+    <section id="screen-countdown" class="screen">
+      <div class="glass-card text-center">
+        <h2 class="section-title">Today is your special day 🎂</h2>
+        <div class="typewriter-box">
+          <p id="typewriter-text"></p>
+        </div>
+        <button id="btn-to-gallery" class="btn btn-primary btn-next">
+          Next Surprise ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- 3️⃣ Memory Gallery Section -->
+    <section id="screen-gallery" class="screen">
+      <div class="gallery-wrapper">
+        <h2 class="section-title text-shadow">Every moment with you is magical ✨</h2>
+        
+        <div class="polaroid-gallery">
+          <!-- Card 1 -->
+          <div class="polaroid-card card-rotate-left">
+            <div class="polaroid-img-frame">
+              <img src="images/photo1.jpg" class="real-photo" alt="Abhi photo 1">
+              <img src="images/photo1_anime.png" class="sketch-photo anime-style" alt="Abhi photo 1 anime">
+            </div>
+            <div class="polaroid-caption">My favorite place is next to you ❤️</div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="polaroid-card card-rotate-right">
+            <div class="polaroid-img-frame">
+              <img src="images/photo2.jpg" class="real-photo" alt="Abhi photo 2">
+              <img src="images/photo2_anime.png" class="sketch-photo anime-style" alt="Abhi photo 2 anime">
+            </div>
+            <div class="polaroid-caption">Sweet moments, sweeter smiles 😊</div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="polaroid-card card-rotate-left-2">
+            <div class="polaroid-img-frame">
+              <img src="images/photo3.jpg" class="real-photo" alt="Abhi photo 3">
+              <img src="images/photo3_anime.png" class="sketch-photo anime-style" alt="Abhi photo 3 anime">
+            </div>
+            <div class="polaroid-caption">Lost in your eyes... always 😍</div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="polaroid-card card-rotate-right-2">
+            <div class="polaroid-img-frame">
+              <img src="images/photo4.jpg" class="real-photo" alt="Abhi photo 4">
+              <img src="images/photo4.jpg" class="sketch-photo anime-css-filter" alt="Abhi photo 4 anime">
+            </div>
+            <div class="polaroid-caption">Holding hands, heart connections 🤝</div>
+          </div>
+        </div>
+
+        <button id="btn-to-message" class="btn btn-primary btn-next">
+          One More Surprise ❤️
+        </button>
+      </div>
+    </section>
+
+    <!-- 4️⃣ Romantic Message Section -->
+    <section id="screen-message" class="screen">
+      <div class="glass-card romantic-message-card">
+        <div class="heartbeat-container">
+          <svg class="heart-pulse-svg" viewBox="0 0 32 32" width="100" height="100">
+            <path fill="#ff2e93" d="M16 28.5S2 18.2 2 11a7 7 0 0 1 12-4.9L16 8.2l2-2.1A7 7 0 0 1 30 11c0 7.2-14 17.5-14 17.5z"/>
+          </svg>
+        </div>
+        <blockquote class="romantic-quote">
+          "You are the best thing that ever happened to me, Abhi. Thank you for filling my days with warmth, laughter, and endless love."
+        </blockquote>
+        <p class="romantic-signature">— Yours Forever, Haritha ❤️</p>
+        <button id="btn-to-final" class="btn btn-primary btn-next">
+          Final Surprise 🎉
+        </button>
+      </div>
+    </section>
+
+    <!-- 5️⃣ Final Surprise Section -->
+    <section id="screen-final" class="screen">
+      <div class="final-wrapper">
+        <h1 class="climax-title glow-text-gold pulse">HAPPY BIRTHDAY MY LOVE ❤️</h1>
+        <p class="climax-subtitle">I hope your smile always shines like this forever ✨</p>
+        
+        <div class="final-polaroid">
+          <div class="polaroid-img-frame final-img-frame">
+            <img src="images/final.jpg" class="real-photo" alt="Abhi Final Climax Photo">
+            <img src="images/final.jpg" class="sketch-photo anime-css-filter" alt="Abhi Final Climax Photo anime">
+          </div>
+          <div class="polaroid-caption final-caption">To many more adventures together! 🏍️💨</div>
+        </div>
+
+        <div class="final-controls">
+          <button id="btn-replay" class="btn btn-secondary">
+            Replay Our Story 🔄
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
